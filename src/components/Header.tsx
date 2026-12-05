@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { NAV_LINKS, PROFILE } from "../data/portfolio";
 import { useScrolled } from "../hooks/useScrolled";
+import { Logo } from "./Logo";
 
 const SHEET_CLOSED = "[clip-path:circle(0%_at_calc(100%_-_44px)_44px)] invisible";
 const SHEET_OPEN = "[clip-path:circle(150%_at_calc(100%_-_44px)_44px)] visible";
@@ -40,17 +41,14 @@ export function Header() {
         <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-5 px-5 py-4 md:px-10 md:py-5">
           <a
             href="#top"
-            className={`flex items-center gap-3 text-base font-bold tracking-tight transition-colors md:text-lg ${
+            className={`group flex items-center gap-3 text-base font-bold tracking-tight transition-colors md:text-lg ${
               isMenuOpen ? "text-ink hover:text-ink" : "hover:text-lime"
             }`}
           >
-            <span
-              className={`grid size-9 place-items-center rounded-full font-serif text-[22px] font-normal italic md:size-10 md:text-2xl ${
-                isMenuOpen ? "bg-ink text-lime" : "bg-lime text-ink"
-              }`}
-            >
-              K
-            </span>
+            <Logo
+              tone={isMenuOpen ? "onLime" : "default"}
+              className="h-7 w-auto transition-transform duration-500 ease-snap group-hover:-rotate-6 md:h-8"
+            />
             <span>
               {PROFILE.firstName}
               <span className="hidden md:inline"> {PROFILE.fullName.split(" ")[1]}</span>

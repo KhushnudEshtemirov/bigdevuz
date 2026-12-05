@@ -73,6 +73,6 @@ shoot('icon.html', '', 512, 512, path.join(publicDir, 'icon-512.png'));
 // Very small scale factors render unreliably, so the .ico holds a 128px image;
 // browsers downscale it for the tab.
 const tmpFavicon = path.join(publicDir, '.favicon-128.png');
-shoot('icon.html', '#round', 128, 128, tmpFavicon);
+shoot('icon.html', '#bare', 128, 128, tmpFavicon);
 await pngToIco(tmpFavicon, path.join(publicDir, 'favicon.ico'), 128);
 await rm(tmpFavicon);

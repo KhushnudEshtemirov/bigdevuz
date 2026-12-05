@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 24 540 462" fill="none" stroke-width="74" stroke-linecap="round">
+  <title>bigdev</title>
+  <!-- d (behind) -->
+  <g stroke="#F2EDE4">
+    <path d="M517 67V330"/>
+    <circle cx="404" cy="330" r="112"/>
+  </g>
+  <!-- b (in front) -->
+  <g stroke="#D4FF3A">
+    <path d="M63 67V330"/>
+    <circle cx="176" cy="330" r="112"/>
+  </g>
+</svg>
