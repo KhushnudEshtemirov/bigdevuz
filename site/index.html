@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khushnud Eshtemirov — Frontend Developer</title>
+<meta name="description" content="Khushnud Eshtemirov — frontend developer in Tashkent building React and Next.js products.">
+<meta name="theme-color" content="#0E0D0B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E0D0B; --paper:#F2EDE4; --lime:#D4FF3A; --line:#3A3832; --mute:#A8A397; --soft:#CFC9BC;
+  --pad:clamp(20px,4vw,40px); --max:1360px;
+  --ease:cubic-bezier(.2,.8,.2,1); --snap:cubic-bezier(.7,0,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:'Space Grotesk',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+main{overflow-x:hidden;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--lime)}
+::selection{background:var(--lime);color:var(--ink)}
+.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+.lime{color:var(--lime)}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.eyebrow{margin:0;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.h2{margin:0;font-size:clamp(48px,7vw,104px);font-weight:700;letter-spacing:-.045em;line-height:.95}
+:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:4px}
+
+/* keyframes */
+@keyframes rise{from{transform:translateY(110%) rotate(10deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,255,58,.55)}60%{box-shadow:0 0 0 12px rgba(212,255,58,0)}}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(12px,-22px)}}
+@keyframes fade{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;transition:background .4s,backdrop-filter .4s}
+.top.scrolled{background:rgba(14,13,11,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;letter-spacing:-.02em}
+.mono{width:40px;height:40px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-size:24px}
+.nav{display:flex;align-items:center;gap:4px;font-size:15px}
+.nav a{padding:12px 16px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border:1px solid var(--line);border-radius:999px;transition:background .3s,color .3s,transform .3s,border-color .3s}
+.pill:hover{background:var(--lime);color:var(--ink);border-color:var(--lime);transform:translateY(-3px)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 2s infinite}
+.pill:hover .dot{background:var(--ink)}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--paper);cursor:pointer;place-items:center;position:relative;z-index:60;transition:background .3s,color .3s}
+.burger span{position:absolute;left:14px;right:14px;height:1.8px;background:currentColor;border-radius:2px;transition:transform .45s var(--snap),width .45s var(--snap)}
+.burger span:nth-child(1){transform:translateY(-4px)}
+.burger span:nth-child(2){transform:translateY(4px);right:20px}
+.menu-open .burger{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+.menu-open .burger span:nth-child(1){transform:rotate(45deg)}
+.menu-open .burger span:nth-child(2){transform:rotate(-45deg);right:14px}
+.sheet{position:fixed;inset:0;z-index:45;background:var(--lime);color:var(--ink);padding:120px 24px 40px;display:flex;flex-direction:column;gap:4px;clip-path:circle(0% at calc(100% - 44px) 44px);transition:clip-path .7s var(--snap);visibility:hidden}
+.menu-open .sheet{clip-path:circle(150% at calc(100% - 44px) 44px);visibility:visible}
+.sheet a{font-size:clamp(44px,14vw,64px);font-weight:700;letter-spacing:-.045em;padding:4px 0;color:var(--ink);opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s var(--ease)}
+.menu-open .sheet a{opacity:1;transform:none}
+.menu-open .sheet a:nth-child(2){transition-delay:.06s}.menu-open .sheet a:nth-child(3){transition-delay:.12s}.menu-open .sheet a:nth-child(4){transition-delay:.18s}
+.sheet small{margin-top:auto;font-size:15px}
+.menu-open .top{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.menu-open .brand{color:var(--ink)}
+.menu-open .mono{background:var(--ink);color:var(--lime)}
+
+/* hero */
+.hero{position:relative;padding-top:clamp(40px,6vw,64px);padding-bottom:96px}
+.orbit{position:absolute;right:-80px;top:-120px;width:min(620px,95vw);aspect-ratio:1;opacity:.5;animation:spin 60s linear infinite;pointer-events:none}
+.blob{position:absolute;right:18%;top:300px;width:120px;height:120px;border-radius:50%;background:var(--lime);mix-blend-mode:difference;animation:float 7s ease-in-out infinite;pointer-events:none}
+.square{position:absolute;right:8%;top:60px;width:56px;height:56px;border:1.5px solid var(--paper);animation:spin 14s linear infinite;pointer-events:none}
+.fade{animation:fade 1.2s var(--ease) both}
+.name{position:relative;margin:28px 0 0;font-weight:700;font-size:clamp(56px,15vw,232px);line-height:.86;letter-spacing:-.055em}
+.name .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.name .ln:first-child{white-space:nowrap}
+.name .ln2{font-size:.82em;letter-spacing:-.03em;padding-left:.5em}
+.ch{display:inline-block;animation:rise 1.1s var(--ease) both;white-space:pre}
+.hero-foot{position:relative;margin-top:64px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;justify-content:space-between}
+.intro{margin:0;max-width:540px;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--soft)}
+.badge{position:relative;width:148px;height:148px;display:grid;place-items:center;flex:none}
+.badge svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.badge text{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;fill:var(--paper)}
+.badge .arrow{animation:float 2.4s ease-in-out infinite}
+
+/* marquee */
+.marquee{transform:rotate(-2.5deg);margin:24px -40px 0;background:var(--lime);color:var(--ink);padding:22px 0;overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:48px;align-items:center;font-size:clamp(32px,4vw,56px);font-weight:700;letter-spacing:-.03em;animation:slide 30s linear infinite;padding-right:48px}
+.marquee:hover .track{animation-play-state:paused}
+
+/* work */
+.work{padding-top:clamp(88px,12vw,160px);padding-bottom:120px}
+.sec-head{display:flex;flex-wrap:wrap;gap:24px;align-items:baseline;justify-content:space-between;margin-bottom:48px}
+.list{border-top:1px solid var(--line)}
+.row{position:relative;overflow:hidden;display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,300px) 48px;gap:24px;align-items:center;padding:30px 16px;border-bottom:1px solid var(--line);transition:color .45s}
+.row::before{content:"";position:absolute;inset:0;background:var(--lime);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--snap)}
+.row:hover{color:var(--ink)}.row:hover::before{transform:scaleY(1)}
+.row>*{position:relative}
+.row .num,.row .stack{color:var(--mute);transition:color .45s}
+.row:hover .num,.row:hover .stack{color:var(--ink)}
+.row .num{font-size:14px}
+.row .t{display:flex;flex-direction:column;gap:6px;min-width:0}
+.row .title{font-size:clamp(26px,3.6vw,48px);font-weight:500;letter-spacing:-.03em;overflow-wrap:anywhere}
+.row .title.serif{letter-spacing:-.02em}
+.row .desc{font-size:16px;line-height:1.45}
+.row .stack{font-size:15px}
+.row .arr{transition:transform .45s var(--snap)}
+.row:hover .arr{transform:rotate(-45deg)}
+
+/* experience */
+.exp{padding-top:80px;padding-bottom:120px}
+.exp .h2{margin-bottom:56px}
+.timeline{position:relative;padding-left:32px}
+.timeline .bar{position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline .bar i{position:absolute;inset:0;background:var(--lime);transform-origin:top;transform:scaleY(var(--p,0));transition:transform .2s linear}
+.job{position:relative;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:32px;padding:32px 24px;border-bottom:1px solid var(--line);transition:background .4s}
+.job:last-child{border-bottom:0}
+.job:hover{background:#17160F}
+.job .pin{position:absolute;left:-37px;top:44px;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid var(--lime)}
+.job.now .pin{left:-39px;top:42px;width:16px;height:16px;background:var(--lime);border:0;animation:pulse 2s infinite}
+.job .when{display:flex;flex-direction:column;gap:6px}
+.job .yr{font-size:30px;font-weight:700;letter-spacing:-.03em;transition:color .4s}
+.job:hover .yr{color:var(--lime)}
+.job .meta{font-size:14px;color:var(--mute)}
+.job .what{display:flex;flex-direction:column;gap:10px}
+.job .role{font-size:26px;font-weight:500;letter-spacing:-.02em}
+.job .role .serif{color:var(--mute)}
+.job p{margin:0;font-size:17px;line-height:1.55;color:var(--soft)}
+
+/* skills */
+.skills{padding-top:80px;padding-bottom:140px;display:flex;flex-wrap:wrap;gap:72px}
+.tools{flex:2 1 560px;min-width:0;display:flex;flex-direction:column;gap:36px}
+.group{display:flex;flex-direction:column;gap:14px}
+.group h3{margin:0;font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;font-size:18px;list-style:none;margin:0;padding:0}
+.chips li{padding:12px 20px;border-radius:999px;transition:transform .3s var(--ease),background .3s,color .3s}
+.chips li:hover{transform:translateY(-4px) rotate(-2deg)}
+.chips.p li{background:var(--lime);color:var(--ink)}
+.chips.c li{border:1px solid var(--paper)}
+.chips.c li:hover{background:var(--paper);color:var(--ink)}
+.chips.f li{border:1px dashed #6B675D;color:var(--soft)}
+.edu{flex:1 1 360px;min-width:0;position:relative;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:48px 40px;border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.edu .spinner{position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:1px dashed var(--lime);animation:spin 24s linear infinite}
+.edu .deg{font-size:40px;line-height:1.05}
+.edu .school{font-size:17px;color:var(--soft)}
+.edu .gpa{display:flex;align-items:baseline;gap:10px;margin-top:8px}
+.edu .gpa b{font-size:64px;font-weight:700;letter-spacing:-.05em;color:var(--lime)}
+.edu .gpa span{font-size:15px;color:var(--mute)}
+
+/* contact */
+.contact{border-top:1px solid var(--line)}
+.contact .wrap{padding-top:clamp(72px,10vw,140px);padding-bottom:48px;display:flex;flex-direction:column;gap:clamp(28px,4vw,56px)}
+.hello{font-size:clamp(68px,13vw,200px);font-weight:700;letter-spacing:-.055em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--paper);transition:color .5s,-webkit-text-stroke-color .5s}
+.hello:hover{color:var(--lime);-webkit-text-stroke-color:var(--lime)}
+.hello .serif{-webkit-text-stroke:0;color:var(--lime)}
+.phone{font-size:clamp(20px,2vw,24px);align-self:flex-start;padding:8px 0}
+.foot{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:32px;font-size:15px}
+.foot .copy{color:var(--mute)}
+.socials{display:flex;flex-wrap:wrap;gap:8px}
+
+/* keep reveal + hover transitions together */
+.rv.row,.rv.job,.rv.hello{transition:opacity 1s var(--ease),transform 1s var(--ease),color .45s,background .4s,-webkit-text-stroke-color .5s}
+
+/* cursor (fine pointers only) */
+.cursor{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--lime);mix-blend-mode:difference;pointer-events:none;z-index:100;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),opacity .3s;opacity:0}
+.cursor.big{width:64px;height:64px;margin:-32px 0 0 -32px}
+@media (hover:hover) and (pointer:fine){.cursor{opacity:1}}
+
+/* ---------- mobile ---------- */
+@media (max-width:760px){
+  .nav{display:none}
+  .burger{display:grid}
+  .brand .full{display:none}
+  .orbit{right:-140px;top:-80px;width:380px}
+  .blob{right:28px;top:200px;width:64px;height:64px}
+  .square{display:none}
+  .eyebrow{font-size:12px}
+  .name{font-size:20vw}
+  .name .ln2{padding-left:.3em}
+  .hero{padding-bottom:56px}
+  .hero-foot{margin-top:32px;gap:24px;align-items:center}
+  .badge{width:96px;height:96px}
+  .badge text{font-size:13px}
+  .marquee{transform:rotate(-3deg);padding:14px 0;margin-inline:-20px}
+  .marquee .track{gap:24px;padding-right:24px}
+  .h2{font-size:52px;letter-spacing:-.05em}
+  .sec-head{margin-bottom:28px}
+  .work{padding-bottom:48px}
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:20px 12px}
+  .row .num{grid-column:2;grid-row:1;font-size:12px}
+  .row .t{grid-column:1;grid-row:1}
+  .row .stack{grid-column:1/-1;font-size:13px}
+  .row .arr{display:none}
+  .row .desc{font-size:15px}
+  .row:active::before{transform:scaleY(1)}
+  .exp{padding-top:48px;padding-bottom:48px}
+  .exp .h2{margin-bottom:32px}
+  .timeline{padding-left:24px}
+  .job{grid-template-columns:1fr;gap:6px;padding:0 0 28px;border-bottom:0}
+  .job:hover{background:none}
+  .job .pin{left:-29px;top:4px}
+  .job.now .pin{left:-31px;top:2px}
+  .job .yr{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+  .job.now .yr{color:var(--lime)}
+  .job .meta{display:none}
+  .job .role{font-size:21px}
+  .job p{font-size:15px;line-height:1.5}
+  .skills{padding-top:48px;padding-bottom:64px;gap:32px}
+  .tools{gap:24px}
+  .chips{font-size:15px;gap:8px}
+  .chips li{padding:10px 16px}
+  .edu{padding:28px 24px;gap:10px;border-radius:24px}
+  .edu .spinner{width:140px;height:140px;right:-50px;top:-50px}
+  .edu .deg{font-size:30px}
+  .edu .school{font-size:15px}
+  .edu .gpa b{font-size:48px}
+  .hello{line-height:.92}
+  .socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .socials .pill{justify-content:center;padding:14px 0}
+  .foot{gap:12px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="top" id="top-bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mono serif">K</span><span>Khushnud<span class="full"> Eshtemirov</span></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a class="pill" href="#contact" style="margin-left:8px"><span class="dot"></span>Get in touch</a>
+    </nav>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-label="Mobile">
+  <a href="#work">Work</a>
+  <a href="#experience">Experience</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact" class="serif">Say hello ↗</a>
+  <small>Frontend Developer · Tashkent</small>
+</nav>
+
+<main id="top">
+  <section class="hero wrap">
+    <svg class="orbit" viewBox="0 0 600 600" aria-hidden="true">
+      <circle cx="300" cy="300" r="290" fill="none" stroke="#3A3832"/>
+      <circle cx="300" cy="300" r="200" fill="none" stroke="#3A3832" stroke-dasharray="4 10"/>
+      <circle cx="300" cy="10" r="7" fill="#D4FF3A"/>
+      <circle cx="100" cy="300" r="4" fill="#F2EDE4"/>
+    </svg>
+    <div class="blob" aria-hidden="true"></div>
+    <div class="square" aria-hidden="true"></div>
+
+    <p class="eyebrow fade" style="position:relative;animation-delay:.1s">Frontend Developer — Tashkent, Uzbekistan</p>
+    <h1 class="name" aria-label="Khushnud builds the web.">
+      <span class="ln" aria-hidden="true" data-split="Khushnud"></span>
+      <span class="ln ln2 serif lime" aria-hidden="true"><span class="ch" style="animation-delay:.5s">builds </span><span class="ch" style="animation-delay:.62s">the </span><span class="ch" style="animation-delay:.74s">web.</span></span>
+    </h1>
+
+    <div class="hero-foot">
+      <p class="intro fade" style="animation-delay:1s">Frontend developer building React and Next.js products since 2021 — from banking platforms to AI speech services. I design architectures that stay understandable, extensible and maintainable, and I help new teammates grow into them.</p>
+      <a class="badge" href="#work" aria-label="Scroll to work" data-cursor>
+        <svg class="ring" viewBox="0 0 148 148" aria-hidden="true">
+          <defs><path id="ring" d="M74,74 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
+          <text><textPath href="#ring">Scroll to explore • Scroll to explore •</textPath></text>
+        </svg>
+        <svg class="arrow" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D4FF3A" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>React</span><span class="serif">✺</span><span>TypeScript</span><span class="serif">✺</span><span>Next.js</span><span class="serif">✺</span><span>Redux Toolkit</span><span class="serif">✺</span><span>Sass</span><span class="serif">✺</span>
+      <span>React</span><span class="serif">✺</span><span>TypeScript</span><span class="serif">✺</span><span>Next.js</span><span class="serif">✺</span><span>Redux Toolkit</span><span class="serif">✺</span><span>Sass</span><span class="serif">✺</span>
+    </div>
+  </div>
+
+  <section class="work wrap" id="work">
+    <div class="sec-head rv">
+      <h2 class="h2">Selected <span class="serif lime">work</span></h2>
+      <p class="eyebrow">06 projects</p>
+    </div>
+    <div class="list">
+      <a class="row rv" href="https://muxlisa.uz" target="_blank" rel="noopener" data-cursor>
+        <span class="num">01</span>
+        <span class="t"><span class="title">muxlisa.uz</span><span class="desc">Showcase and testing ground for AI speech-to-text and text-to-speech</span></span>
+        <span class="stack">Next.js · Tailwind · RTK</span>
+        <svg class="arr" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row rv" href="https://vatandoshlarfondi.uz" target="_blank" rel="noopener" data-cursor>
+        <span class="num">02</span>
+        <span class="t"><span class="title serif">vatandoshlarfondi.uz</span><span class="desc">Home for Uzbek compatriots abroad — stories, books, videos and language learning</span></span>
+        <span class="stack">React · Redux Toolkit · WebSocket · MUI</span>
+        <svg class="arr" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row rv" href="https://imperialautoshipping.com" target="_blank" rel="noopener" data-cursor>
+        <span class="num">03</span>
+        <span class="t"><span class="title">imperialautoshipping.com</span><span class="desc">Car and motorcycle shipping — the full front-end, built solo</span></span>
+        <span class="stack">React · React Query · Sass</span>
+        <svg class="arr" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row rv" href="https://safeautotrucking.com" target="_blank" rel="noopener" data-cursor>
+        <span class="num">04</span>
+        <span class="t"><span class="title serif">safeautotrucking.com</span><span class="desc">Vehicle transport website, built with the team</span></span>
+        <span class="stack">HTML · CSS · jQuery · Python</span>
+        <svg class="arr" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row rv" href="https://mebel.uz" target="_blank" rel="noopener" data-cursor>
+        <span class="num">05</span>
+        <span class="t"><span class="title">mebel.uz</span><span class="desc">E-commerce for furniture</span></span>
+        <span class="stack">React · Redux Toolkit · Sass</span>
+        <svg class="arr" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="row rv" href="https://online-store.uz" target="_blank" rel="noopener" data-cursor>
+        <span class="num">06</span>
+        <span class="t"><span class="title serif">online-store.uz</span><span class="desc">Clothing store with sign-in and payments</span></span>
+        <span class="stack">React · Redux · Firebase</span>
+        <svg class="arr" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="exp wrap" id="experience">
+    <h2 class="h2 rv">Five teams, <span class="serif lime">one craft</span></h2>
+    <div class="timeline">
+      <div class="bar" aria-hidden="true"><i></i></div>
+      <article class="job now rv">
+        <span class="pin" aria-hidden="true"></span>
+        <div class="when"><span class="yr">2024 — Now</span><span class="meta">Oct 2024 – Present · Tashkent</span></div>
+        <div class="what"><h3 class="role" style="margin:0">Frontend Developer <span class="serif">at</span> Asia Alliance Bank</h3><p>Design project architecture and build on it. Onboard new team members and help them apply what they learn to real projects.</p></div>
+      </article>
+      <article class="job rv">
+        <span class="pin" aria-hidden="true"></span>
+        <div class="when"><span class="yr">2023 — 2024</span><span class="meta">Sep 2023 – Oct 2024 · Tashkent</span></div>
+        <div class="what"><h3 class="role" style="margin:0">Frontend Developer <span class="serif">at</span> Single Integrator — UZINFOCOM</h3><p>Moved existing projects onto new technologies and re-architected one to be understandable, extensible and maintainable. Mentored new teammates.</p></div>
+      </article>
+      <article class="job rv">
+        <span class="pin" aria-hidden="true"></span>
+        <div class="when"><span class="yr">2022 — 2023</span><span class="meta">Dec 2022 – Sep 2023 · Tashkent</span></div>
+        <div class="what"><h3 class="role" style="margin:0">Frontend Developer <span class="serif">at</span> NAPA Automotive</h3><p>Reviewed junior developers’ code. Built a platform for compatriots abroad and a job-matching app for employers and programmers with React, Redux Toolkit, i18next and MUI.</p></div>
+      </article>
+      <article class="job rv">
+        <span class="pin" aria-hidden="true"></span>
+        <div class="when"><span class="yr">2022</span><span class="meta">Feb – May 2022 · Samarkand</span></div>
+        <div class="what"><h3 class="role" style="margin:0">Fullstack Developer <span class="serif">at</span> CyberAREA XK</h3><p>Built a website for a mining company with HTML, CSS, JavaScript, jQuery, Ajax, PHP and MySQL.</p></div>
+      </article>
+      <article class="job rv">
+        <span class="pin" aria-hidden="true"></span>
+        <div class="when"><span class="yr">2021 — 2022</span><span class="meta">Aug 2021 – Feb 2022 · Samarkand</span></div>
+        <div class="what"><h3 class="role" style="margin:0">Frontend Developer &amp; Mentor <span class="serif">at</span> ITEG IT Academy</h3><p>Taught students web development with HTML, CSS, JavaScript and jQuery.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="skills wrap" id="skills">
+    <div class="tools">
+      <h2 class="h2 rv">The <span class="serif lime">toolkit</span></h2>
+      <div class="group rv"><h3>Proficient</h3>
+        <ul class="chips p"><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Redux Toolkit</li><li>HTML5</li><li>CSS3</li><li>Sass</li><li>REST API</li></ul></div>
+      <div class="group rv"><h3>Competent</h3>
+        <ul class="chips c"><li>Next.js</li><li>React Query</li><li>Redux</li><li>Styled Components</li><li>i18next</li><li>WebSocket</li></ul></div>
+      <div class="group rv"><h3>Familiar</h3>
+        <ul class="chips f"><li>Python</li><li>PHP</li><li>MySQL</li><li>Algorithms</li></ul></div>
+    </div>
+    <aside class="edu rv">
+      <div class="spinner" aria-hidden="true"></div>
+      <span class="eyebrow" style="font-size:13px;letter-spacing:.18em">Education</span>
+      <span class="deg serif">Bachelor of Computer Science</span>
+      <span class="school">Samarkand State University · 2017–2021</span>
+      <span class="gpa"><b data-count="86.47">86.47</b><span>/ 100 GPA</span></span>
+    </aside>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow rv">Have a product to build?</p>
+      <a class="hello rv" href="mailto:YOUR_GMAIL@gmail.com" data-cursor>Say hello <span class="serif">↗</span></a>
+      <a class="phone rv" href="tel:+998975777728">+998 97 577 77 28</a>
+      <div class="foot">
+        <span class="copy">© <span id="yr">2026</span> Khushnud Eshtemirov</span>
+        <nav class="socials" aria-label="Social links">
+          <a class="pill" href="mailto:YOUR_GMAIL@gmail.com">Gmail</a>
+          <a class="pill" href="https://github.com/YOUR_GITHUB" target="_blank" rel="noopener">GitHub</a>
+          <a class="pill" href="https://www.linkedin.com/in/YOUR_LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+        <a href="#top" style="padding:12px 0">Back to top ↑</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Split the name into animated letters
+  document.querySelectorAll('[data-split]').forEach(el => {
+    [...el.dataset.split].forEach((c, i) => {
+      const s = document.createElement('span');
+      s.className = 'ch'; s.textContent = c;
+      s.style.animationDelay = (0.05 + i * 0.05) + 's';
+      el.appendChild(s);
+    });
+  });
+
+  // Mobile menu
+  const burger = document.querySelector('.burger');
+  const setMenu = open => {
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  document.querySelectorAll('.sheet a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  matchMedia('(min-width: 761px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+  // Header background on scroll + timeline progress
+  const bar = document.getElementById('top-bar');
+  const tl = document.querySelector('.timeline');
+  const onScroll = () => {
+    bar.classList.toggle('scrolled', scrollY > 20);
+    const r = tl.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * 0.7 - r.top) / r.height));
+    tl.style.setProperty('--p', reduce ? 1 : p);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv').forEach((el, i) => {
+    if (el.parentElement.classList.contains('list') || el.parentElement.classList.contains('timeline')) {
+      el.style.transitionDelay = (i % 6) * 0.06 + 's';
+    }
+    io.observe(el);
+  });
+
+  // Count-up GPA
+  const gpa = document.querySelector('[data-count]');
+  if (gpa && !reduce) {
+    const target = parseFloat(gpa.dataset.count);
+    new IntersectionObserver((es, o) => es.forEach(e => {
+      if (!e.isIntersecting) return; o.disconnect();
+      const t0 = performance.now();
+      const tick = t => {
+        const k = Math.min(1, (t - t0) / 1400), ease = 1 - Math.pow(1 - k, 3);
+        gpa.textContent = (target * ease).toFixed(2);
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }), { threshold: 0.6 }).observe(gpa);
+  }
+
+  // Cursor follower (desktop pointers only)
+  const cur = document.querySelector('.cursor');
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
+    let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+    addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; });
+    const loop = () => {
+      cx += (x - cx) * 0.18; cy += (y - cy) * 0.18;
+      cur.style.transform = `translate(${cx}px, ${cy}px)`;
+      requestAnimationFrame(loop);
+    };
+    loop();
+    document.querySelectorAll('a, button, [data-cursor]').forEach(el => {
+      el.addEventListener('mouseenter', () => cur.classList.add('big'));
+      el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+    });
+  } else { cur.remove(); }
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

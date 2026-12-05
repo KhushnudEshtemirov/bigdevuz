@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Source for public/og-image.png (1200×630). Regenerate with: pnpm brand -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0E0D0B; }
+  body { position: relative; color: #F2EDE4; font-family: 'Space Grotesk', sans-serif; }
+  .orbit { position: absolute; right: -170px; top: -190px; width: 720px; height: 720px; opacity: .55; }
+  .blob { position: absolute; right: 150px; top: 300px; width: 130px; height: 130px; border-radius: 50%; background: #D4FF3A; mix-blend-mode: difference; }
+  .square { position: absolute; right: 90px; top: 70px; width: 56px; height: 56px; border: 2px solid #F2EDE4; transform: rotate(22deg); }
+  .wrap { position: absolute; left: 72px; top: 64px; right: 72px; bottom: 56px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 26px; letter-spacing: -.02em; }
+  .mono { width: 52px; height: 52px; border-radius: 50%; background: #D4FF3A; color: #0E0D0B; display: grid; place-items: center; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 32px; }
+  .eyebrow { margin-top: 58px; font-size: 20px; letter-spacing: .2em; text-transform: uppercase; color: #A8A397; }
+  h1 { margin: 18px 0 0; font-weight: 700; font-size: 170px; line-height: .86; letter-spacing: -.055em; }
+  h1 em { display: block; padding-left: .5em; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: .76em; letter-spacing: -.03em; color: #D4FF3A; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; font-size: 24px; color: #CFC9BC; }
+  .foot b { color: #F2EDE4; font-weight: 500; }
+  .band { position: absolute; left: -40px; right: -40px; bottom: -28px; height: 18px; background: #D4FF3A; transform: rotate(-1.5deg); }
+</style>
+</head>
+<body>
+  <svg class="orbit" viewBox="0 0 600 600" aria-hidden="true">
+    <circle cx="300" cy="300" r="290" fill="none" stroke="#3A3832" stroke-width="1.5"/>
+    <circle cx="300" cy="300" r="200" fill="none" stroke="#3A3832" stroke-width="1.5" stroke-dasharray="4 10"/>
+    <circle cx="78" cy="96" r="8" fill="#D4FF3A"/>
+  </svg>
+  <div class="blob"></div>
+  <div class="square"></div>
+  <div class="wrap">
+    <div class="brand"><span class="mono">K</span>Khushnud Eshtemirov</div>
+    <div class="eyebrow">Frontend Developer — Tashkent</div>
+    <h1>Khushnud<em>builds the web.</em></h1>
+    <div class="foot"><span>React · Next.js · TypeScript</span><b>bigdev.uz</b></div>
+  </div>
+  <div class="band"></div>
+</body>
+</html>

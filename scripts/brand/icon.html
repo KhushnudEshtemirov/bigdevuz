@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Source for the PNG app icons. Rendered at each size by: pnpm brand -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; background: #0E0D0B; }
+  body { display: grid; place-items: center; }
+  /* Full-bleed square for apple-touch / maskable icons; the platform rounds it. */
+  .k { width: 100vw; height: 100vh; display: grid; place-items: center; background: #D4FF3A; color: #0E0D0B;
+       font-family: 'Instrument Serif', serif; font-style: italic; font-size: 72vw; line-height: 1; padding-bottom: 4vw; box-sizing: border-box; }
+  html.round, html.round body { background: transparent; }
+  html.round .k { width: 100vw; height: 100vh; border-radius: 50%; }
+</style>
+</head>
+<body>
+  <div class="k">K</div>
+  <script>
+    if (location.hash === '#round') document.documentElement.classList.add('round');
+  </script>
+</body>
+</html>
